@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch-the-Button</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#game-area { position: relative; height: 60vh; border: 2px dashed #ff9999; margin-top:1rem; border-radius:15px; }
+.game-btn { position: absolute; padding:1rem 2rem; background:#ff6666; color:white; border:none; border-radius:15px; cursor:pointer; font-weight:bold; transition: transform 0.2s, background 0.2s; }
+.game-btn:hover { transform:scale(1.1); background:#cc0000; }
+#scoreCard { margin-top:1rem; font-size:1.2rem; font-weight:bold; }
+</style>
+</head>
+<body>
+<header>Catch-the-Button Game 🎯</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="buttongame.html">Catch-the-Button</a>
+  <a href="tictactoe.html">Tic-Tac-Toe</a>
+  <a href="french.html">French Class</a>
+  <a href="notes.html">Motivational Notes</a>
+</nav>
+
+<section>
+  <div id="game-area"></div>
+  <div id="scoreCard">Score: 0</div>
+  <button onclick="startGame()">Start Game</button>
+  <button onclick="resetGame()">Restart Game</button>
+</section>
+
+<script>
+let score = 0;
+let buttons = [];
+const area = document.getElementById('game-area');
+function createButtons(){
+  area.innerHTML=''; buttons=[];
+  for(let i=0;i<3;i++){
+    const btn = document.createElement('button');
+    btn.textContent='Catch me!';
+    btn.className='game-btn';
+    btn.style.top = Math.random()*80+'%';
+    btn.style.left = Math.random()*80+'%';
+    btn.onclick = ()=>{ score++; document.getElementById('scoreCard').textContent='Score: '+score; moveButton(btn); };
+    area.appendChild(btn); buttons.push(btn);
+  }
+}
+function moveButton(btn){
+  btn.style.top = Math.random()*80+'%';
+  btn.style.left = Math.random()*80+'%';
+}
+function startGame(){score=0;document.getElementById('scoreCard').textContent='Score: 0'; createButtons();}
+function resetGame(){startGame();}
+</script>
+</body>
+</html>

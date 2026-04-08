@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Class 🇫🇷</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>French Class 🇫🇷</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="buttongame.html">Catch-the-Button</a>
+  <a href="tictactoe.html">Tic-Tac-Toe</a>
+  <a href="french.html">French Class</a>
+  <a href="notes.html">Motivational Notes</a>
+</nav>
+
+<section>
+<h2>Greetings</h2>
+<div class="card">
+<p><strong>Bonjour</strong> – Hello / Good morning</p>
+<p><strong>Salut</strong> – Hi / informal</p>
+<p><strong>Bonsoir</strong> – Good evening</p>
+<button class="quiz-btn" onclick="checkQuiz('Bonjour', 'greet1')">Which one means Hello?</button>
+<p id="greet1"></p>
+</div>
+
+<h2>Numbers 1–5</h2>
+<div class="card">
+<p>Un – 1, Deux – 2, Trois – 3, Quatre – 4, Cinq – 5</p>
+<button class="quiz-btn" onclick="checkQuiz('Deux', 'num1')">What is 2 in French?</button>
+<p id="num1"></p>
+</div>
+
+<h2>Simple Phrases</h2>
+<div class="card">
+<p>Merci – Thank you, S'il vous plaît – Please, Comment ça va? – How are you?</p>
+<button class="quiz-btn" onclick="checkQuiz('Merci', 'phr1')">Which means Thank you?</button>
+<p id="phr1"></p>
+</div>
+</section>
+
+<script>
+function checkQuiz(answer,id){
+  const msg=document.getElementById(id);
+  if(answer==='Bonjour' && id==='greet1'){msg.textContent='Correct! 🎉'; msg.style.color='green';}
+  else if(answer==='Deux' && id==='num1'){msg.textContent='Correct! 🎉'; msg.style.color='green';}
+  else if(answer==='Merci' && id==='phr1'){msg.textContent='Correct! 🎉'; msg.style.color='green';}
+  else {msg.textContent='Try again!'; msg.style.color='red';}
+}
+</script>
+</body>
+</html>

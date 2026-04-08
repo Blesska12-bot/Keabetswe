@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-Tac-Toe AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.board { display:grid; grid-template-columns: repeat(3,100px); grid-gap:5px; margin:2rem auto; }
+.cell { width:100px; height:100px; background:#ffe6f0; display:flex; align-items:center; justify-content:center; font-size:2rem; cursor:pointer; border-radius:15px; }
+#status { text-align:center; margin-top:1rem; font-size:1.2rem; }
+</style>
+</head>
+<body>
+<header>Tic-Tac-Toe AI 🎲</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="buttongame.html">Catch-the-Button</a>
+  <a href="tictactoe.html">Tic-Tac-Toe</a>
+  <a href="french.html">French Class</a>
+  <a href="notes.html">Motivational Notes</a>
+</nav>
+
+<section>
+  <div class="board" id="board"></div>
+  <div id="status"></div>
+  <button onclick="startGame()">Start Game</button>
+  <button onclick="restartGame()">Restart Game</button>
+</section>
+
+<script>
+let board = [];
+let current='X';
+let gameOver=false;
+const status=document.getElementById('status');
+function renderBoard(){
+  const container=document.getElementById('board');
+  container.innerHTML='';
+  board.forEach((cell,i)=>{
+    const div=document.createElement('div');
+    div.className='cell';
+    div.textContent=cell;
+    div.onclick=()=>playerMove(i);
+    container.appendChild(div);
+  });
+}
+function playerMove(i){
+  if(board[i]==='' && !gameOver){
+    board[i]=current;
+    if(checkWin(current)){status.textContent='You win! 🎉'; gameOver=true; renderBoard(); return;}
+    if(boardFull()){status.textContent='Draw!'; gameOver=true; renderBoard(); return;}
+    aiMove();
+  }
+  renderBoard();
+}
+function aiMove(){
+  if(gameOver) return;
+  let empty=[];
+  board.forEach((v,i)=>{if(v==='') empty.push(i);});
+  const move = empty[Math.floor(Math.random()*empty.length)];
+  board[move]='O';
+  if(checkWin('O')){status.textContent='You lose! 😢'; gameOver=true;}
+  else if(boardFull()){status.textContent='Draw!'; gameOver=true;}
+}
+function checkWin(p){
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return wins.some(c=>c.every(i=>board[i]===p));
+}
+function boardFull(){return board.every(c=>c!=='');}
+function startGame(){board=['','','','','','','','','']; current='X'; gameOver=false; status.textContent='Your turn'; renderBoard();}
+function restartGame(){startGame();}
+startGame();
+</script>
+</body>
+</html>
